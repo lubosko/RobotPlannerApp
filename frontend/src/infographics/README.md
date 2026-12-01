@@ -1,24 +1,16 @@
-# Infografiky v rozhraní
+# Infographics in the interface
 
-Jedenásť SVG súborov v tomto priečinku sú kópie schválenej sady
-`docs/infographics/v3/` z 29. 10. 2026 (T-067). Do rozhrania sa vkladajú ako
-inline SVG cez `?raw` import v `Infographic.tsx`; priamo z `docs/` sa neimportuje.
+The eleven SVG files in this folder are copies of the approved set `docs/infographics/v3/` of 29 Oct 2026 (T-067). `Infographic.tsx` inserts them as inline SVG through a `?raw` import; nothing is imported from `docs/` directly.
 
-Rozdiel oproti schválenej predlohe je jediný: z každého súboru je odstránené
-pravidlo `@media(prefers-color-scheme:dark){…}`. Aplikácia má len svetlú tému,
-takže obrázok musí zostať svetlý aj pri tmavej téme Windows. Zvyšok súboru je
-bez zmeny; tlačidlá zostávajú prázdne a ich popisy doplní až komponent podľa
-zvoleného jazyka.
+The files differ from the approved originals in one way only: each has its `@media(prefers-color-scheme:dark){…}` rule removed. The application has only a light theme, so a picture must stay light even under a dark Windows theme.
 
-## Obnova kópie
+The rest of each file is unchanged. The buttons stay empty, and the component fills in their labels in the chosen language.
 
-1. Skopírujte príslušný `<názov>.svg` z `docs/infographics/v3/` sem.
-2. V súbore nájdite blok `@media(prefers-color-scheme:dark){…}` hneď za
-   základnou paletou `svg{…}` a odstráňte ho.
-3. Zvyšok nechajte bez zmeny: prázdne `text.ui-button__label`, atribúty
-   `data-i18n` aj triedy tlačidiel.
-4. Z priečinka `frontend` spustite `node node_modules\typescript\bin\tsc -b`.
+## Restoring a copy
 
-Ak sa mení počet alebo názvy obrázkov, upravte `InfographicName`, `SOURCES`
-a `TITLE_KEYS` v `Infographic.tsx` a kľúče `infographic*` v
-`frontend/src/locales/en.json` a `sk.json`.
+1. Copy the relevant `<name>.svg` from `docs/infographics/v3/` here.
+2. In the file, find the `@media(prefers-color-scheme:dark){…}` block right after the base palette `svg{…}` and remove it.
+3. Leave everything else unchanged: the empty `text.ui-button__label` elements, the `data-i18n` attributes and the button classes.
+4. From the `frontend` folder, run `node node_modules\typescript\bin\tsc -b`.
+
+If the number or names of the pictures change, update `InfographicName`, `SOURCES` and `TITLE_KEYS` in `Infographic.tsx`. Also update the `infographic*` keys in `frontend/src/locales/en.json` and `sk.json`.

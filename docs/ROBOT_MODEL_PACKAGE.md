@@ -1,26 +1,47 @@
-# Prenosný model robota `.rpprobot`
+# Portable robot model `.rpprobot`
 
-Robot Planner 0.4 zavádza nemenný katalóg robotických modelov. Balík je ZIP s príponou `.rpprobot`; po importe sa ukladá do `ProgramData\RobotPlanner\robot-models\<model-id>\<version>` a pracovisko odkazuje na presnú dvojicu ID/verzia.
+Robot Planner 0.4 introduced an immutable catalogue of robot models. A package is a ZIP file with the extension `.rpprobot`. After import it is stored in `ProgramData\RobotPlanner\robot-models\<model-id>\<version>`. The workstation refers to an exact ID and version pair.
 
-## Obsah balíka
+## Package content
 
-- `manifest.json` používa schému `robot-planner.robot-model/v1`. Obsahuje stabilné ID, semantickú verziu, stav, sériovú topológiu, odkazy na base/flange/tool link, kanonicky zoradené osi a explicitné povolené kontakty.
-- `robot.urdf` je zdroj kinematickej štruktúry v metroch a radiánoch.
-- `meshes/visual` a `meshes/collision` obsahujú STL alebo OBJ aktíva, na ktoré URDF skutočne odkazuje.
-- `bindings/<adapter>.json` mapuje všetky osi v kanonickom poradí na index, znamienko, jednotku a nulový offset kontroléra.
-- `validation/reference_poses.json` obsahuje referenčné konfigurácie, očakávanú pózu príruby a výslovne zadané pozičné a uhlové tolerancie.
-- `provenance.json` eviduje pôvod, licenciu a konverziu.
-- `SHA256SUMS` pokrýva každý ostatný súbor balíka.
+- `manifest.json` uses the schema `robot-planner.robot-model/v1`. It contains:
+  - a stable ID, a semantic version and a status;
+  - the serial topology;
+  - references to the base, flange and tool links;
+  - the joints in canonical order;
+  - explicitly allowed contacts.
+- `robot.urdf` is the source of the kinematic structure, in metres and radians.
+- `meshes/visual` and `meshes/collision` hold the STL or OBJ assets that the URDF actually refers to.
+- `bindings/<adapter>.json` maps every joint, in canonical order, to the controller's index, sign, unit and zero offset.
+- `validation/reference_poses.json` holds reference configurations, the expected flange pose, and explicit position and angle tolerances.
+- `provenance.json` records the origin, licence and conversion.
+- `SHA256SUMS` covers every other file in the package.
 
-Import odmieta absolútne cesty, `..`, spätné lomky, symlinky, šifrované položky, názvy odlišné iba veľkosťou písmen, kompresné bomby, neúplné kontrolné súčty, chýbajúce meshes, vetvenia, cykly, odpojené linky, nezhodné jointy a hodnoty mimo limitov. Následne URDF skompiluje v MuJoCo 3.13.0 a porovná referenčné FK pózy. Balík označený ako `validated` neprejde, ak referenčné pózy alebo neočakávané kontakty zlyhajú.
+The import rejects a package that contains any of the following:
+- absolute paths, `..` or backslashes;
+- symlinks or encrypted entries;
+- names that differ only in letter case;
+- compression bombs or incomplete checksums;
+- missing meshes;
+- branches, cycles or disconnected links;
+- mismatched joints;
+- values outside the limits.
 
-## Dátový tok
+It then compiles the URDF in MuJoCo 3.13.0 and compares the reference forward-kinematics poses. A package marked `validated` fails if a reference pose fails or an unexpected contact appears.
 
-Spoločná správa `JointState.v1` nesie model a verziu, zdroj `controller|simulation|replay`, sekvenciu, zdrojový a prijímací čas, celý zoradený zoznam jointov, polohy a voliteľné rýchlosti. Rotácie sú v radiánoch a posuvy v metroch.
+## Data flow
 
-Vývojový graf [dataflow-robot-state.yml](../dataflow-robot-state.yml) obsahuje uzly `joint_state_source`, `mujoco_simulator`, `foxglove_bridge` a `mcap_recorder`. Foxglove bridge počúva predvolene na porte 8765 a publikuje natívne `foxglove.JointStates`. Vstavaný React panel načíta ten istý URDF a aktíva cez autentifikované API Robot Plannera.
+The common message `JointState.v1` carries:
+- the model and version;
+- the source: `controller`, `simulation` or `replay`;
+- a sequence number, the source time and the receive time;
+- the full ordered list of joints, their positions and optional velocities.
 
-Výsledok MuJoCo ani plánovaná trajektória nemajú bezpečnostnú autoritu. API ich takto označuje a neprezentuje ich ako interpoláciu robotického kontroléra.
+Rotations are in radians and translations in metres.
+
+The development graph [dataflow-robot-state.yml](../dataflow-robot-state.yml) contains the nodes `joint_state_source`, `mujoco_simulator`, `foxglove_bridge` and `mcap_recorder`. The Foxglove bridge listens on port 8765 by default and publishes native `foxglove.JointStates`. The built-in React panel loads the same URDF and assets through Robot Planner's authenticated API.
+
+Neither the MuJoCo result nor a planned trajectory has safety authority. The API labels them as such and never presents them as the robot controller's interpolation.
 
 ## API
 
@@ -33,4 +54,4 @@ Výsledok MuJoCo ani plánovaná trajektória nemajú bezpečnostnú autoritu. A
 - `POST /api/v1/robot-models/{id}/{version}/kinematics`
 - `POST /api/v1/robot-models/{id}/{version}/plan`
 
-Import a validácia vyžadujú technika, riadiace oprávnenie a nečinné pracovisko. Importovaná revízia sa neprepisuje; zmena sa exportuje pod novou verziou.
+Import and validation require a technician who has taken control while the workstation is idle. An imported revision is never overwritten; a change is exported under a new version.

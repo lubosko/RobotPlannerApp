@@ -1,58 +1,83 @@
-# Tréning AI vision
+# AI vision training
 
-`train_obb.py` pripraví model YOLO26-OBB z kolekcie `AiVisionDataset.v1`.
-Existujúce rozpoznávanie nemení. Beží samostatne na CPU v `.venv-yolo`;
-nič neinštaluje. Ultralytics používa licenciu AGPL-3.0.
+`train_obb.py` trains a YOLO26-OBB model from an `AiVisionDataset.v1` collection. It does not change the existing recognition. It runs on its own on the CPU in `.venv-yolo` and installs nothing. Ultralytics is licensed under the AGPL-3.0.
 
-Spustenie z koreňa projektu (rovnaké argumenty použije server pri vytvorení
-procesu na pozadí):
+Run it from the project root. The server uses the same arguments when it starts the process in the background:
 
 ```powershell
 .venv-yolo\Scripts\python.exe vision_lab\train_obb.py --dataset tmp\ai-dataset --output tmp\ai-training-001 --model yolo26n-obb --epochs 100 --imgsz 640 --val-fraction 0.2 --seed 0 --workers 0
 ```
 
-Server má použiť absolútne cesty a pre každý tréning nový výstupný priečinok.
-Štandardný výstup a chyby procesu môže zachytiť do vlastného záznamu. Proces
-sa sám stará o `YOLO_CONFIG_DIR` v `vision_lab/runs/config`, vypína `sync`
-pred importom Ultralytics a zakazuje automatickú inštaláciu závislostí.
-Predtrénované váhy sa stiahnu pri prvom použití do výstupu; ak existujú
-v `tmp/yolo26n-obb.pt` (alebo variante `s`), použije sa táto lokálna kópia.
+## How the server runs it
 
-Dáta obsahujú `dataset.json`, obrázky PNG v `images/` a textové označenia
-v `labels/`. Každý riadok označenia má index triedy a osem normalizovaných
-súradníc rohov. Prázdny súbor znamená pozadie. Vyžadujú sa aspoň dva
-označené obrázky, súvislé indexy tried od nuly a neprázdna trénovacia aj
-validačná množina. Explicitné rozdelenie sa zachová; ostatné snímky rozdelí
-seed. Nástroj obrázky neorezáva, vo výstupe pripraví kópie dvojíc obrázok–označenie.
+- **Paths:** the server uses absolute paths and a new output folder for every training.
+- **Output streams:** the server may capture the process's standard output and errors into its own log.
+- **The process prepares its environment itself:**
+  - it sets `YOLO_CONFIG_DIR` to `vision_lab/runs/config`;
+  - it turns off `sync` before importing Ultralytics;
+  - it forbids automatic installation of dependencies.
+- **Pretrained weights** are downloaded into the output on first use. If they exist in `tmp/yolo26n-obb.pt` (or the `s` variant), that local copy is used.
 
-Predvolené nastavenia: 100 epoch, early stopping s trpezlivosťou 20 epoch,
-640 pixelov, batch 2, CPU, nula pracovníkov načítania. Augmentácia používa
-rotáciu ±180°, horizontálne aj vertikálne prevrátenie s pravdepodobnosťou 0,5,
-`hsv_h=0.015`, `hsv_s=0.7`, `hsv_v=0.4`, `mosaic=0`.
-Ostatné hodnoty sú predvolené hodnoty nainštalovanej verzie Ultralytics.
+## Input data
 
-Server číta atómovo nahrádzaný `progress.json`: stav, dokončená epocha,
-plánovaný počet epoch, metriky, chyba a čas UTC. Stavy sú `starting`,
-`training`, `exporting`, `done`, `failed`. Návratový kód 2 znamená chybu
-vstupného kontraktu alebo parametrov tréningu, 1 inú chybu, 0 úspech.
-Chyby syntaktického spracovania CLI hlási štandardný argparse kódom 2.
+The data contain `dataset.json`, PNG images in `images/` and text labels in `labels/`:
+- **Labels:** each label line holds a class index and eight normalised corner coordinates. An empty file means background.
+- **Requirements:**
+  - at least two labelled images;
+  - contiguous class indices from zero;
+  - non-empty training and validation sets.
+- **Split:** an explicit split is kept, and the seed splits the remaining images.
+- **Images** are not cropped; the output gets copies of the image–label pairs.
 
-Výstup obsahuje `data.yaml`, `split.json`, kópie dát v `dataset/`, váhy
-a tréningové záznamy v `train/`, `model.onnx` a `result.json`. Výsledok
-obsahuje triedy, montáž, rozmer vstupu, precision, recall, mAP50,
-mAP50-95 z opätovnej validácie najlepších váh, časy tréningu a exportu,
-SHA-256 ONNX, verzie knižníc a názvy i skutočné tvary výstupov.
-Čas tréningu nezahŕňa sťahovanie váh ani následnú validáciu;
-čas exportu zahŕňa kontrolnú inferenciu ONNX Runtime na validačnom obrázku.
-Export zachováva end-to-end hlavu bez NMS. Úspešný test infraštruktúry
-nepreukazuje presnosť rozpoznávania dielov; tú treba zmerať na reálnych dátach.
+## Training settings
 
-Overenie bez zásahu do robota:
+- **Defaults:** 100 epochs, early stopping with a patience of 20 epochs, 640 pixels, batch 2, CPU, zero loader workers.
+- **Augmentation:**
+  - rotation ±180°;
+  - horizontal and vertical flips with probability 0.5;
+  - `hsv_h=0.015`, `hsv_s=0.7`, `hsv_v=0.4`, `mosaic=0`.
+- **Other values** are the defaults of the installed Ultralytics version.
+
+## Progress and exit codes
+
+The server reads `progress.json`, which is replaced atomically. It holds the state, the completed epoch, the planned number of epochs, metrics, an error and the UTC time.
+
+The states are `starting`, `training`, `exporting`, `done` and `failed`.
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | Success |
+| 1 | Any other error |
+| 2 | Error in the input contract or training parameters; argparse also uses 2 for command-line parsing errors |
+
+## Output
+
+The output contains:
+- `data.yaml` and `split.json`;
+- data copies in `dataset/`;
+- weights and training logs in `train/`;
+- `model.onnx`;
+- `result.json`.
+
+`result.json` holds:
+- the classes, the mount and the input size;
+- precision, recall, mAP50 and mAP50-95 from a fresh validation of the best weights;
+- training and export times;
+- the SHA-256 of the ONNX file and the library versions;
+- the names and actual shapes of the outputs.
+
+**Notes on the result:**
+- The training time excludes the weight download and the validation that follows.
+- The export time includes a check inference with ONNX Runtime on a validation image.
+- The export keeps the end-to-end head without NMS.
+- A passing infrastructure test does not prove recognition accuracy for parts. That must be measured on real data.
+
+## Verification
+
+This check does not touch the robot:
 
 ```powershell
 .venv\Scripts\python.exe -m unittest tests.test_vision_lab_train
 ```
 
-Test vytvára syntetické obdĺžniky v jedinečných priečinkoch `tmp/t038-*`,
-ktoré ponecháva na diagnostiku. Ak `.venv-yolo` existuje, spustí aj jednu
-epochu pri 64 pixeloch a kontrolu ONNX; inak tento test preskočí.
+The test creates synthetic rectangles in unique `tmp/t038-*` folders and leaves them for diagnosis. If `.venv-yolo` exists, it also runs one epoch at 64 pixels and checks the ONNX file; otherwise that test is skipped.

@@ -21,10 +21,10 @@ QUIET_MM = 6.0  # white border around each marker; the detector needs it
 A4_MM = (210.0, 297.0)
 DICTIONARY = cv2.aruco.DICT_6X6_250
 PLACES = {
-    0: "vľavo hore",
-    1: "vpravo hore",
-    2: "vpravo dole",
-    3: "vľavo dole",
+    0: "top left",
+    1: "top right",
+    2: "bottom right",
+    3: "bottom left",
 }
 
 
@@ -52,8 +52,8 @@ def main():
     sheet = Image.new("L", (px(A4_MM[0]), px(A4_MM[1])), 255)
     draw = ImageDraw.Draw(sheet)
     title, label, small = font(6), font(7), font(3.5)
-    draw.text((px(15), px(12)), "Referenčné značky ArUco DICT_6X6_250 – 25 mm", font=title, fill=0)
-    draw.text((px(15), px(22)), "Tlačiť v mierke 100 % (bez prispôsobenia na stranu). Strih po prerušovanej čiare.", font=small, fill=0)
+    draw.text((px(15), px(12)), "Reference markers ArUco DICT_6X6_250 – 25 mm", font=title, fill=0)
+    draw.text((px(15), px(22)), "Print at 100 % scale (no fit to page). Cut along the dashed line.", font=small, fill=0)
     cell_w, cell_h = 90.0, 105.0
     origins = {0: (15.0, 35.0), 1: (105.0, 35.0), 3: (15.0, 145.0), 2: (105.0, 145.0)}
     for marker_id, (x, y) in origins.items():
@@ -68,14 +68,14 @@ def main():
             draw.line((right, start, right, min(start + px(2), bottom)), fill=120, width=2)
         sheet.paste(marker_image(marker_id), (px(x + 20), px(y + 10)))
         draw.text((px(x + 20), px(y + 10 + MARKER_MM + QUIET_MM + 4)), f"ID {marker_id}", font=label, fill=0)
-        draw.text((px(x + 20), px(y + 10 + MARKER_MM + QUIET_MM + 15)), f"nalepiť: {PLACES[marker_id]}", font=small, fill=0)
-        draw.text((px(x + 20), px(y + 10 + MARKER_MM + QUIET_MM + 21)), "(popis nalepiť nemusíš)", font=small, fill=90)
+        draw.text((px(x + 20), px(y + 10 + MARKER_MM + QUIET_MM + 15)), f"place: {PLACES[marker_id]}", font=small, fill=0)
+        draw.text((px(x + 20), px(y + 10 + MARKER_MM + QUIET_MM + 21)), "(the label need not be glued on)", font=small, fill=90)
     # Scale bar to check the print.
     y = px(270)
     draw.line((px(15), y, px(65), y), fill=0, width=4)
     for tick in range(0, 51, 10):
         draw.line((px(15 + tick), y - px(2), px(15 + tick), y + px(2)), fill=0, width=3)
-    draw.text((px(70), y - px(2.5)), "50 mm – po vytlačení zmeraj; značka má mať 25 mm", font=small, fill=0)
+    draw.text((px(70), y - px(2.5)), "50 mm – measure after printing; a marker must be 25 mm", font=small, fill=0)
     out = Path(__file__).resolve().parents[1] / "docs" / "markers"
     out.mkdir(parents=True, exist_ok=True)
     sheet.save(out / "aruco_6x6_250_id0-3_25mm.png", dpi=(DPI, DPI))
