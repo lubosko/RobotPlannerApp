@@ -1,0 +1,7 @@
+# Tested with native Windows and Python 3.14.7.
+dora-rs==1.0.1
+dora-rs-cli==1.0.1
+pyarrow==25.0.1
+numpy==2.5.3
+pyyaml==6.0.3
+uv==0.12.15

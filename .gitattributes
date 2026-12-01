@@ -1,0 +1,3 @@
+# Store every file byte for byte. Listings and model packages are checked
+# against recorded SHA-256 values, so line endings must never be converted.
+* -text

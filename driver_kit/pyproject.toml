@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rp-driver-kit"
+version = "0.1.0"
+description = "Independent RGB-D camera driver protocol and capture utilities"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+
+[project.optional-dependencies]
+licence = ["cryptography"]
+
+[tool.setuptools.packages.find]
+include = ["rp_driver_kit*"]

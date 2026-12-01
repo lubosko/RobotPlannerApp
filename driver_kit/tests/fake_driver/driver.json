@@ -1,0 +1,12 @@
+{
+  "manifest": 1,
+  "kind": "camera",
+  "id": "synthetic-camera",
+  "name": "Synthetic conformance camera",
+  "vendor": "Driver kit tests",
+  "version": "0.1.0",
+  "protocol": 1,
+  "licence": "Apache-2.0",
+  "command": ["{python}", "{dir}/driver.py"],
+  "models": ["Synthetic plane and box"]
+}

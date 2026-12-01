@@ -1,0 +1,14 @@
+<service>
+  <id>RobotPlanner</id>
+  <name>Robot Planner</name>
+  <description>Robot Planner LAN robot model, simulation, and workstation service</description>
+  <executable>%BASE%\python\python.exe</executable>
+  <arguments>-m robot_planner --host 0.0.0.0 --port 8443 --https --data "%ProgramData%\RobotPlanner" --frontend "%BASE%\frontend\dist"</arguments>
+  <workingdirectory>%BASE%</workingdirectory>
+  <startmode>Automatic</startmode>
+  <stoptimeout>30 sec</stoptimeout>
+  <onfailure action="restart" delay="10 sec"/>
+  <logpath>%ProgramData%\RobotPlanner\logs</logpath>
+  <log mode="roll-by-size"><sizeThreshold>10240</sizeThreshold><keepFiles>5</keepFiles></log>
+  <serviceaccount><domain>NT AUTHORITY</domain><user>LocalService</user></serviceaccount>
+</service>

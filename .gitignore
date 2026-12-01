@@ -1,0 +1,64 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-camera/
+*.egg-info/
+recordings/
+.pytest_cache/
+out/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+.pnpm-store/
+.env
+.env.*
+!.env.example
+data/
+runtime/
+dist/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.mcap
+*.log
+CAD/
+EPM02V13601-EN-01 ER Series Operation Manual.pdf
+
+# Vendor manual binaries stay on disk: too large for the repository and available from ESTUN.
+*.pdf
+docs/manuals.zip
+skills/*.zip
+
+# Local scratch and logs.
+tmp/
+Log/
+.claude/settings.local.json
+
+# Raw console output of agent runs; the report is the record.
+handoff/reports/*.last.txt
+
+# AI vision: training environment and training runs stay local.
+.venv-yolo/
+vision_lab/runs/
+
+# Obsidian vault settings
+.obsidian/
+# Obsidian canvases
+*.canvas
+
+# Local planning material that is not shared: the postponed offline programming plan,
+# the RoboDK post processors it refers to, and personal task notes.
+docs/PostProces/
+docs/OFFLINE_PROGRAMMING_PLAN.sk.md
+docs/2026-10-20.md
+
+# Temporary folders left by test runs and PyTorch.
+/tmp*/
+torchinductor_*/
+
+# Device-bound camera license packages are secrets and stay local.
+docs/authpack_*.json
+
+# Licence signing keys never enter the repository (T-094).
+*.pem
+*.private.json

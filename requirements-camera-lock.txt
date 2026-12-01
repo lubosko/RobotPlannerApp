@@ -1,0 +1,25 @@
+aiosqlite==0.22.1
+anyio==4.16.0
+asyncua==2.1.0
+av==12.3.0
+cffi==2.1.1
+cryptography==50.0.2
+flatbuffers==25.12.19
+idna==3.20
+numpy==2.5.3
+onnxruntime==1.30.0
+opencv-python==5.0.0.93
+packaging==26.3
+pillow==12.3.0
+protobuf==7.36.2
+pycparser==3.12
+pygame==2.6.1
+pynput==1.8.2
+python-dateutil==4.0.0
+pytz==2026.6
+six==1.17.0
+sortedcontainers==2.4.0
+typing_extensions==4.16.0
+tzdata==2026.6
+zxing-cpp==3.1.1
+pyorbbecsdk2 @ https://github.com/orbbec/pyorbbecsdk/releases/download/v2.1.2/pyorbbecsdk2-2.1.2-cp312-cp312-win_amd64.whl#sha256=8ddfa19267cd52f98860989c486b99481ae6d815274fa69fd98d47ca0951cc45

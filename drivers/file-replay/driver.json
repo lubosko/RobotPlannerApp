@@ -1,0 +1,13 @@
+{
+  "manifest": 1,
+  "kind": "camera",
+  "id": "file-replay",
+  "name": "File replay camera",
+  "vendor": "Robot Planner",
+  "version": "0.1.0",
+  "protocol": 1,
+  "licence": "Apache-2.0",
+  "command": ["{python}", "{dir}/driver.py"],
+  "pythonpath": ["../../driver_kit"],
+  "models": ["File replay"]
+}

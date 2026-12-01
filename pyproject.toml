@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-planner"
+version = "0.6.1"
+description = "Portable robot model catalog and workstation orchestration"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+observability = ["foxglove-sdk==0.27.0", "mcap==1.4.0"]
+test = ["mcap-protobuf-support==0.5.4"]
+dora = ["dora-rs==1.0.1", "dora-rs-cli==1.0.1"]
+simulation = ["mujoco==3.13.0"]
+tls = ["cryptography==46.0.3"]
+
+[tool.setuptools.packages.find]
+include = ["estun_platform*", "robot_planner*"]
+
+[tool.setuptools.package-data]
+robot_planner = ["builtin_models/*.rpprobot"]

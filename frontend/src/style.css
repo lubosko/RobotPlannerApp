@@ -1,0 +1,2408 @@
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  /* The user's icon set (docs/infographics/v2/robot_planner_icons/): outline
+     colour is currentColor, the accent and the cut-outs come from these. The
+     accent is the dark-on-light variant; a dark surface overrides it. */
+  --icon-accent: #126c67;
+  --icon-surface: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+/* Inline icons from frontend/src/icons/: on the text line, and never shrunk by
+   a flex row. Size comes from the component's `size` prop. */
+.robot-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+body {
+  margin: 0;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 246px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #122e37;
+  color: #d4e3e5;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 20px;
+  z-index: 1100;
+  /* The sidebar is the dark surface of the light theme, so it takes the light
+     accent and cuts the details out in its own background colour. */
+  --icon-accent: #83d4c7;
+  --icon-surface: #122e37;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 750;
+  color: white;
+}
+.brand small {
+  display: block;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #8da9b1;
+  margin-top: 5px;
+}
+.brand-mark {
+  border: 1px solid #53827f;
+  border-radius: 10px;
+  background: #20444b;
+  color: #a6e0c8;
+  padding: 7px;
+  font-size: 19px;
+}
+.brand-mark span {
+  color: #fff;
+}
+.nav-caption {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #78969f;
+  margin: 48px 16px 14px;
+}
+.sidebar nav button {
+  border: 0;
+  background: transparent;
+  color: #a9c1c7;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: left;
+  margin-bottom: 5px;
+  font-family: inherit;
+}
+.sidebar nav button:hover {
+  background: #203f47;
+}
+.sidebar nav button.selected {
+  background: #26504f;
+  color: #d2f2dc;
+  box-shadow: inset 3px 0 #aad6bd;
+}
+.nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8a754;
+  margin-left: auto;
+}
+.sidebar-foot {
+  margin-top: auto;
+  padding: 22px 14px 0;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.sidebar-foot p {
+  color: #78969f;
+  font-size: 10px;
+  letter-spacing: 0;
+  margin: 10px 0;
+}
+.connection-dot {
+  display: inline-block;
+  background: #9acfad;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.main-shell {
+  margin-left: 246px;
+  min-width: 0;
+  width: calc(100% - 246px);
+}
+header {
+  height: 78px;
+  background: #fff;
+  border-bottom: 1px solid #e1e8eb;
+  padding: 0 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+.breadcrumb {
+  color: #83969d;
+}
+.control-bar {
+  min-height: 52px;
+  padding: 4px 34px;
+  background: #edf3f1;
+  border-bottom: 1px solid #e0e8e5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  color: #536e72;
+}
+.bar-divider {
+  height: 14px;
+  border-left: 1px solid #c7d8d1;
+  margin: 0 8px;
+}
+.outcome-unknown-banner {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+}
+.outcome-unknown-banner .MuiAlert-message {
+  width: 100%;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #bc7a50;
+  border-radius: 50%;
+}
+.status-dot.on {
+  background: #3a9b76;
+}
+main {
+  padding: 34px;
+  max-width: 1700px;
+  margin: auto;
+}
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 18px;
+}
+.page-title p {
+  font-size: 13px;
+}
+.settings-tabs {
+  border-bottom: 1px solid #e1e7e9;
+  margin-bottom: 24px;
+}
+.panel {
+  padding: 24px;
+  border: 1px solid #e1e7e9;
+  margin-bottom: 24px;
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.panel-heading h6 {
+  font-size: 15px;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  min-width: 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 22px;
+  border: 1px solid #e1e7e9;
+}
+.stat-card span {
+  display: block;
+  color: #7b9098;
+  font-size: 11px;
+}
+.stat-card strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 6px;
+  letter-spacing: -0.5px;
+}
+.stat-icon {
+  padding: 13px;
+  border-radius: 12px;
+  display: flex;
+  background: #e5efeb;
+  color: #126c67;
+}
+.tone-1 {
+  background: #faf0e4;
+  color: #c3823d;
+}
+.tone-2 {
+  background: #e9eef8;
+  color: #5b74a9;
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+  gap: 22px;
+}
+.robot-model-window {
+  position: relative;
+  height: min(56vh, 520px);
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #102c35;
+}
+.robot-model-window canvas {
+  display: block;
+  touch-action: none;
+}
+.robot-model-status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #d9e8e6;
+  pointer-events: none;
+}
+.robot-model-status > span {
+  max-width: 42%;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.robot-model-status .MuiChip-root {
+  background: #f7fbfae8;
+}
+.robot-model-empty {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 32px;
+  color: #d9e8e6;
+}
+.robot-model-empty p {
+  max-width: 470px;
+  margin-top: 8px;
+}
+.model-loading,
+.robot-model-error {
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #f8fbfaeb;
+  color: #173a43;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.trajectory-controls {
+  position: absolute !important;
+  left: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trajectory-replay {
+  position: static !important;
+}
+.trajectory-progress {
+  width: 150px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f8fbfaeb;
+  color: #173a43;
+}
+.trajectory-progress .MuiLinearProgress-root {
+  margin-bottom: 2px;
+}
+.robot-model-error {
+  position: absolute;
+  left: 12px;
+  bottom: 42px;
+  z-index: 2;
+  color: #8c2929;
+}
+.trajectory-legend {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 14px;
+  color: #d9e8e6;
+  font-size: 9px;
+  pointer-events: none;
+}
+.trajectory-legend i {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.actual-motion { background: #67d4bd; }
+.scene-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #769098;
+  margin-top: 16px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.scene-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.task-summary {
+  padding: 4px;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #6a9692;
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+.event-row {
+  display: flex;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid #f0f3f4;
+  align-items: center;
+  font-size: 11px;
+}
+.event-row small {
+  color: #93a2a8;
+}
+.event-row time {
+  margin-left: auto;
+  color: #91a0a7;
+  font-variant-numeric: tabular-nums;
+}
+.event-mark {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #75a796;
+}
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+/* The calibration capture with the detector output drawn over it. The frame is
+   not small, so the preview is capped and the picture keeps its aspect ratio. */
+.capture-image {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  background: #102c35;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.capture-image img {
+  display: block;
+  width: 100%;
+}
+.capture-image svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.capture-marker {
+  fill: #e9a74c2e;
+  stroke: #e69945;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.capture-corner {
+  fill: #37d0a4;
+  stroke: #10333c;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+/* Laser test (T-102): the dot grid and the line over a capture, the target
+   mark of the live check and the plain status line the operator acts on. */
+.laser-grid-dot {
+  fill: #37d0a4;
+  stroke: #10333c;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.laser-line {
+  fill: none;
+  stroke: #ff5a3c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.laser-target {
+  fill: none;
+  stroke: #ffd24a;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.laser-arrow-line {
+  stroke: #e69945;
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+  vector-effect: non-scaling-stroke;
+}
+.laser-arrow-head {
+  fill: #e69945;
+}
+.laser-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.laser-status-ok {
+  color: #0f7a57;
+  background: #e4f7ee;
+}
+.laser-status-offset {
+  color: #8a4b00;
+  background: #fff1d6;
+}
+.laser-status-arrow {
+  display: inline-block;
+  flex: none;
+  font-size: 1.7rem;
+  line-height: 1;
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+.laser-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px 24px;
+  margin: 0;
+}
+.laser-values dt {
+  color: #5b6b70;
+  font-size: 0.85rem;
+}
+.laser-values dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+/* Settings -> Calibration -> Laser, step 4 (T-106, docs/LASER_PICK_GUARD.md):
+   the two limits and the relay output port of the laser check in the pick
+   cycle. The port may stay empty, which means no relay. */
+.laser-check-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 220px));
+  gap: 12px;
+}
+/* Reference measurement (T-042, frontend/src/settings/ReferenceMeasurement.tsx):
+   the picture of the reference part with the clicked point marked, and the
+   magnifier that follows the pointer so the cross can be hit within a pixel.
+   The loupe paints the picture itself, translated so the pixel under the
+   pointer sits on the crosshair, at a whole-number zoom. */
+.reference-steps {
+  margin: 0;
+  padding-left: 22px;
+  color: #4a5a5e;
+}
+.reference-steps li {
+  margin: 2px 0;
+}
+.reference-image {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  background: #102c35;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: crosshair;
+}
+.reference-image img {
+  display: block;
+  width: 100%;
+  user-select: none;
+}
+.reference-image svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.reference-cross {
+  stroke: #ff5d5d;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.reference-dot {
+  fill: #ff5d5d;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.reference-loupe {
+  position: fixed;
+  z-index: 1400;
+  border: 2px solid #37d0a4;
+  border-radius: 50%;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  image-rendering: pixelated;
+  box-shadow: 0 8px 20px rgba(16, 51, 60, 0.35);
+}
+.reference-loupe::before,
+.reference-loupe::after {
+  content: "";
+  position: absolute;
+  background: #ff5d5d;
+}
+.reference-loupe::before {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+}
+.reference-loupe::after {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+.reference-loupe-label {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 0 3px #10333c, 0 0 3px #10333c;
+}
+/* AI vision (T-040, frontend/src/AiVisionView.tsx): the label editor of one
+   crop, the collection of thumbnails and the test picture with the model's
+   detections over it. Every overlay SVG carries the pixel size of its picture
+   in the viewBox, so a corner is the same number the server sent. */
+.ai-editor,
+.ai-test-image {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  background: #102c35;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ai-editor img,
+.ai-test-image img {
+  display: block;
+  width: 100%;
+  user-select: none;
+}
+.ai-editor svg,
+.ai-test-image svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ai-editor svg {
+  pointer-events: none;
+}
+.ai-box {
+  fill: #00c48c22;
+  stroke: #00c48c;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.ai-box.selected {
+  fill: #edac6722;
+  stroke: #edac67;
+  stroke-width: 3;
+}
+.ai-region {
+  fill: #e9a74c14;
+  stroke: #e69945;
+  stroke-width: 2;
+  stroke-dasharray: 8 5;
+  vector-effect: non-scaling-stroke;
+}
+.ai-detection {
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.ai-depth-object {
+  fill: none;
+  stroke: #8a97a0;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+.ai-score {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 0 3px #10333c, 0 0 3px #10333c;
+  pointer-events: none;
+}
+.ai-item-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ai-item {
+  width: 150px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #f4f7f8;
+  cursor: pointer;
+  overflow: hidden;
+}
+.ai-item.selected {
+  border-color: #126c67;
+}
+.ai-item img {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  background: #102c35;
+}
+.two-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.vector-fields {
+  display: flex;
+  gap: 10px;
+  margin-top: 7px;
+}
+.history-row,
+.station-row,
+.robot-model-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #edf1f2;
+  padding: 16px 0;
+  font-size: 13px;
+}
+.history-row small,
+.station-row small,
+.robot-model-row small {
+  display: block;
+  color: #84979e;
+  font-size: 11px;
+  margin-top: 5px;
+}
+.evidence {
+  font-size: 11px;
+  max-height: 380px;
+  overflow: auto;
+  background: #f4f7f8;
+  padding: 20px;
+  border-radius: 8px;
+}
+footer {
+  padding: 6px 34px 24px;
+  color: #8b9aa0;
+  font-size: 10px;
+}
+.loading {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+}
+.login-shell {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100vh;
+}
+.login-art {
+  background: #122e37;
+  padding: 50px 60px;
+  color: #bed7d9;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.login-art h1 {
+  font-size: 56px;
+  line-height: 1.07;
+  letter-spacing: -3px;
+  color: #f2f8f6;
+  max-width: 550px;
+  font-weight: 700;
+}
+.login-art p {
+  max-width: 380px;
+  line-height: 1.8;
+}
+.login-art small {
+  letter-spacing: 2px;
+  font-size: 9px;
+  color: #78989f;
+}
+.orbit {
+  margin-top: 30px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  border: 1px solid #3c6068;
+  border-radius: 50%;
+  color: #a6d4bd;
+  box-shadow:
+    0 0 0 25px #1b3841,
+    0 0 0 26px #284a53;
+}
+.login-panel {
+  display: grid;
+  place-items: center;
+  background: #f4f6f7;
+  padding: 35px;
+}
+.login-card {
+  background: transparent !important;
+  width: 100%;
+  max-width: 390px;
+}
+.menu-toggle {
+  display: none !important;
+}
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 20px;
+}
+.part-card {
+  border: 1px solid #e0e7e9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: white;
+}
+.part-photo {
+  height: 170px;
+  background: #e9eeef;
+  display: flex;
+  justify-content: center;
+}
+.part-photo img {
+  max-width: 100%;
+  object-fit: contain;
+}
+.part-body {
+  padding: 20px;
+}
+.part-body h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.sample-box {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  width: 100%;
+  background: #e7ecef;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.sample-box img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+.roi {
+  position: absolute;
+  border: 2px solid #e69945;
+  background: #e9a74c22;
+  pointer-events: none;
+  box-shadow: 0 0 0 999px #132e3722;
+}
+.sample-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+.sample-strip img {
+  width: 70px;
+  height: 55px;
+  object-fit: cover;
+  border: 2px solid #c6d8d2;
+  border-radius: 6px;
+}
+.jog-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.jog-buttons button {
+  height: 100px;
+  font-size: 35px;
+  touch-action: none;
+  user-select: none;
+}
+.jog-display {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.joint-value {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f1f5f4;
+}
+.joint-value small {
+  display: block;
+  color: #80958f;
+  font-size: 11px;
+}
+.joint-value strong {
+  display: block;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+/* The live joint buttons: J1-J3 in the left column, J4-J6 in the right one,
+   so all six axes fit without scrolling on the jog page. */
+.jog-axis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.point-image {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  width: 100%;
+  max-width: 640px;
+  background: #e7ecef;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: crosshair;
+}
+.point-image img {
+  display: block;
+  width: 100%;
+}
+.point-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 11px;
+  background: #126c67;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #ffffffcc;
+  pointer-events: none;
+}
+.point-row {
+  border-bottom: 1px solid #edf1f2;
+  padding: 8px 0;
+}
+.point-index {
+  color: #126c67;
+  min-width: 18px;
+  text-align: right;
+}
+/* Path page (T-076, frontend/src/PathView.tsx): the capture with the numbered
+   points joined in order, the point table and the form beside it. The layout
+   puts the picture first and stacks the two columns below 1100 px. */
+.path-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  gap: 24px;
+}
+.path-layout > .panel {
+  margin-bottom: 0;
+}
+.path-header {
+  min-height: 40px;
+}
+.path-image {
+  max-width: 100%;
+}
+.path-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.path-segment {
+  stroke: #126c67;
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.path-segment.process {
+  stroke: #e69945;
+  stroke-dasharray: 7 5;
+}
+.path-marker.process {
+  background: #c3823d;
+}
+.path-marker.selected {
+  background: #173a43;
+  box-shadow:
+    0 0 0 2px #ffffffcc,
+    0 0 0 5px #173a4355;
+}
+.path-marker-actions {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: #e69945;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 0 0 1px #ffffff;
+}
+.path-point-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-bottom-color: #edf1f2;
+  border-radius: 8px;
+}
+.path-action-row {
+  padding: 8px;
+  border: 1px solid #e3e9ea;
+  border-radius: 10px;
+  background: #fbfcfc;
+}
+.path-actions-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #e3e9ea;
+  border-radius: 10px;
+  background: #f8fafa;
+}
+.path-point-row.selected {
+  border-color: rgba(18, 108, 103, 0.45);
+  background: rgba(18, 108, 103, 0.05);
+}
+.path-point-index {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 5px;
+  border: 1px solid #cfe0db;
+  border-radius: 13px;
+  background: #f4f8f7;
+  color: #126c67;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.path-point-index[aria-pressed="true"] {
+  background: #126c67;
+  border-color: #126c67;
+  color: #ffffff;
+}
+.path-point-coordinates {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 210px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #425459;
+}
+.path-problems {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.path-preview-viewer {
+  height: min(52vh, 460px);
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.path-preview-viewer .robot-model-window {
+  height: 100%;
+  min-height: 320px;
+}
+.nav-group + .nav-group .nav-caption {
+  margin-top: 26px;
+}
+@media (max-width: 1100px) {
+  .path-layout {
+    grid-template-columns: 1fr;
+  }
+  .path-layout > .panel {
+    margin-bottom: 24px;
+  }
+}
+.pose-deviation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pose-axis {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  border: 1px solid #dde5e7;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: #7d9096;
+}
+.pose-axis strong {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #2f3d42;
+}
+.pose-axis-largest {
+  border-color: #d9822b;
+  background: #fdf3e7;
+}
+.pose-axis-largest strong {
+  color: #a85c12;
+}
+/* Detection-region picker (T-046): a rectangle drawn over a camera image.
+   Overlays of the last trial never take a pointer event; the region box and
+   its corner handles do, and the image wrapper draws a new rectangle. */
+.region-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.region-image {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  width: 100%;
+  max-width: 720px;
+  background: #e7ecef;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: crosshair;
+}
+.region-image img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+.region-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #126c67;
+  background: rgba(18, 108, 103, 0.12);
+  cursor: move;
+}
+.region-handle {
+  position: absolute;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #126c67;
+  border-radius: 50%;
+  background: #ffffff;
+}
+.region-handle-nw {
+  left: 0;
+  top: 0;
+  cursor: nwse-resize;
+}
+.region-handle-ne {
+  left: 100%;
+  top: 0;
+  cursor: nesw-resize;
+}
+.region-handle-sw {
+  left: 0;
+  top: 100%;
+  cursor: nesw-resize;
+}
+.region-handle-se {
+  left: 100%;
+  top: 100%;
+  cursor: nwse-resize;
+}
+.region-analysis {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px dashed #d9822b;
+  pointer-events: none;
+}
+.region-candidate-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #2c7fb8;
+  background: rgba(44, 127, 184, 0.14);
+  pointer-events: none;
+}
+.region-candidate-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: #2c7fb8;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #ffffffcc;
+  pointer-events: none;
+}
+.region-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11px;
+  color: #7d9096;
+}
+.region-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 10px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.region-swatch-selection {
+  border: 2px solid #126c67;
+  background: rgba(18, 108, 103, 0.12);
+}
+.region-swatch-analysis {
+  border: 2px dashed #d9822b;
+}
+.region-outside-box {
+  position: absolute;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border: 2px dashed #7d7d7d;
+  background: rgba(125, 125, 125, 0.1);
+  pointer-events: none;
+}
+.region-blob-box {
+  position: absolute;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border: 2px solid #d32f2f;
+  background: rgba(211, 47, 47, 0.14);
+  pointer-events: none;
+}
+.region-blob-box-over-limit {
+  border-width: 3px;
+  background: rgba(211, 47, 47, 0.3);
+}
+.region-blob-label {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 2px);
+  padding: 0 3px;
+  border-radius: 3px;
+  background: rgba(211, 47, 47, 0.88);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.region-swatch-outside {
+  border: 2px dashed #7d7d7d;
+  background: rgba(125, 125, 125, 0.1);
+}
+.region-swatch-blob {
+  border: 2px solid #d32f2f;
+  background: rgba(211, 47, 47, 0.14);
+}
+/* The fitted outline of every part as one SVG layer over the image (T-049).
+   The layer never takes a pointer event, so the region below it can still be
+   dragged; the polygons are in image pixels because the viewBox is the image
+   size. The strokes keep their width whatever the displayed image scale. */
+.region-outline-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.region-candidate-outline {
+  fill: rgba(44, 127, 184, 0.14);
+  stroke: #2c7fb8;
+  stroke-width: 2;
+}
+.region-outside-outline {
+  fill: rgba(125, 125, 125, 0.1);
+  stroke: #7d7d7d;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.destination-simulation {
+  margin-top: 8px;
+}
+.destination-simulation summary {
+  cursor: pointer;
+  color: #126c67;
+  font-size: 13px;
+}
+/* Motion panel (T-053, frontend/src/MotionPanel.tsx): a right-hand drawer with
+   manual jogging and the taught poses. On a wide screen the app shell reserves
+   its width, so the page is not covered; below the drawer breakpoint the panel
+   is a full-width temporary overlay and the page keeps its width. */
+.app-shell.motion-panel-open {
+  padding-right: 380px;
+}
+.motion-panel-paper {
+  width: 380px;
+  max-width: 100%;
+}
+.motion-panel-body {
+  padding: 12px;
+}
+.motion-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.motion-panel-poses .MuiButton-root {
+  justify-content: flex-start;
+}
+/* PhysicalJog keeps the layout of the Manual and Calibration pages. Inside the
+   narrower panel it gets one axis column and slightly smaller step buttons so
+   that a row fits without a horizontal scrollbar; its behaviour is unchanged. */
+.motion-panel-jog .panel {
+  padding: 12px;
+  margin-bottom: 0;
+}
+.motion-panel-jog .jog-axis-grid {
+  grid-template-columns: 1fr;
+}
+.motion-panel-jog .jog-axis-grid button {
+  min-width: 76px;
+}
+.motion-panel-jog .panel > .MuiStack-root > .MuiStack-root {
+  flex-direction: column;
+}
+/* Run status on the Tasks page (T-055): the active run's mode, moved parts and
+   waiting state, with pause, stop and the production finish button. */
+.run-status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid rgba(18, 108, 103, 0.35);
+  border-radius: 8px;
+  background: rgba(18, 108, 103, 0.05);
+}
+.run-status-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+@media (max-width: 899.98px) {
+  .app-shell.motion-panel-open {
+    padding-right: 0;
+  }
+  .motion-panel-paper {
+    width: 100%;
+    max-width: none;
+  }
+}
+@media (max-width: 1100px) {
+  .sidebar {
+    width: 210px;
+    padding: 28px 14px;
+  }
+  .main-shell {
+    margin-left: 210px;
+    width: calc(100% - 210px);
+  }
+  main {
+    padding: 24px;
+  }
+  header,
+  .control-bar {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .simulation-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .stat-card {
+    padding: 15px;
+    gap: 10px;
+  }
+  .stat-card strong {
+    font-size: 16px;
+  }
+  .stat-icon {
+    padding: 8px;
+  }
+  .login-art {
+    padding: 35px;
+  }
+  .login-art h1 {
+    font-size: 45px;
+  }
+}
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+    width: 246px;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .main-shell {
+    margin: 0;
+    width: 100%;
+  }
+  .menu-toggle {
+    display: inline-flex !important;
+  }
+  .nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: #0006;
+    z-index: 1050;
+  }
+  header {
+    height: 66px;
+    padding: 0 14px;
+  }
+  .breadcrumb {
+    display: none;
+  }
+  .control-bar {
+    padding: 7px 14px;
+    align-items: flex-start;
+  }
+  .control-bar > div:first-child {
+    flex-wrap: wrap;
+  }
+  .control-bar .bar-divider {
+    display: none;
+  }
+  main {
+    padding: 20px 14px;
+  }
+  .page-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .page-title h4 {
+    font-size: 27px;
+  }
+  .stat-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .stat-card {
+    padding: 14px;
+  }
+  .stat-card strong {
+    font-size: 18px;
+  }
+  .two-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .panel {
+    padding: 18px;
+  }
+  .history-row {
+    flex-wrap: wrap;
+  }
+  .login-shell {
+    grid-template-columns: 1fr;
+  }
+  .login-art {
+    display: none;
+  }
+  .login-panel {
+    min-height: 100vh;
+    padding: 28px;
+  }
+  .jog-display {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .jog-axis-grid {
+    grid-template-columns: 1fr;
+  }
+  footer {
+    padding: 10px 16px;
+  }
+  .control-bar .MuiButton-root {
+    font-size: 11px;
+    white-space: nowrap;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 900px) {
+  .sidebar {
+    visibility: hidden;
+  }
+  .sidebar.open {
+    visibility: visible;
+  }
+}
+@media (max-width: 480px) {
+  header .MuiChip-root,
+  header .MuiAvatar-root {
+    display: none;
+  }
+  header {
+    gap: 6px;
+  }
+  header strong {
+    font-size: 11px;
+  }
+}
+/* Plate reference markers (T-058, frontend/src/settings/PlateMarkers.tsx):
+   the capture with each found ArUco marker boxed from its centre and side and
+   labelled with its id. The SVG view box is the natural size of the picture, so
+   the boxes stay on the markers at any displayed size. */
+.plate-markers-image {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  background: #102c35;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.plate-markers-image img {
+  display: block;
+  width: 100%;
+}
+.plate-markers-image svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.plate-marker {
+  fill: #37d0a41f;
+  stroke: #37d0a4;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.plate-marker-label {
+  fill: #ffffff;
+  stroke: #10333c;
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.plate-marker-reference {
+  fill: #e53935;
+  stroke: white;
+  stroke-width: 1.5;
+}
+
+/* Workstation page (T-064): the Tasks section under the model and the event log
+   as a collapsed native section at the bottom. */
+.tasks-section {
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+.events-panel > summary {
+  cursor: pointer;
+  color: #173a43;
+  font-size: 15px;
+  font-weight: 600;
+}
+.events-panel[open] > summary {
+  margin-bottom: 20px;
+}
+/* Part card (T-064): the first taught sample on the right, cropped by CSS to
+   its ROI in a fixed-height window; the card does not grow with the picture. */
+.part-card-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.part-card-main {
+  flex: 1;
+  min-width: 0;
+}
+.part-thumbnail {
+  position: relative;
+  flex: 0 0 150px;
+  width: 150px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #102c35;
+}
+.part-thumbnail-image {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+.part-thumbnail-empty {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  color: #9fc0c6;
+  font-size: 11px;
+  text-align: center;
+}
+/* Settings -> Tool: the fields on the left, the reserved picture box and the
+   TCP values read from the form on the right. */
+.tool-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+.tool-aside {
+  max-width: 300px;
+}
+.tool-picture-box {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #dbe6e5;
+  border-radius: 10px;
+  background: #ffffff;
+}
+/* Settings -> Tool and the help dialogs: the inline copies of the approved
+   infographics v3 (T-069). The SVG carries its own viewBox and light palette;
+   only its outer size and the spacing between pictures are set here. */
+.infographic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.infographic-dialog-list {
+  display: grid;
+  gap: 24px;
+}
+.infographic-dialog-list .infographic {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.tool-tcp-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+/* Settings -> Workstation: the archived profiles below the active list. */
+.archived-stations {
+  margin-top: 10px;
+}
+.archived-stations > summary {
+  cursor: pointer;
+  color: #126c67;
+  font-size: 13px;
+}
+/* Settings -> Tests: one skill per row, with its description and last result. */
+.skill-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf1f2;
+}
+.tests-advanced > summary {
+  cursor: pointer;
+  color: #126c67;
+  font-size: 13px;
+}
+/* Motion panel (T-064): the sections under the head, and the cards at the end
+   inside the narrower drawer. */
+.motion-panel-body section + section {
+  margin-top: 18px;
+}
+.motion-panel-card .panel {
+  padding: 12px;
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .tool-layout {
+    grid-template-columns: 1fr;
+  }
+  .tool-aside {
+    max-width: none;
+  }
+}
+/* Settings -> System: the one-time token dialog of the AI assistant (T-072).
+   The secret and the client snippets stay selectable without the clipboard. */
+.assistant-token-value {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+}
+.assistant-token-snippet {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid #dce4e6;
+  border-radius: 8px;
+  background: #f6f8f8;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+/* Vision page (T-081): the process list, the tool tree of one process and the
+   image with the search window, run-time masks, GPM model window and the parts
+   of the last FIND. The overlay SVG uses the image pixel size as its viewBox,
+   so its strokes are kept at their width by vector-effect. */
+.vision-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.vision-process-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vision-process {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #e1e7e9;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #ffffff;
+}
+.vision-process:hover {
+  border-color: #b9cfcc;
+}
+.vision-process.selected {
+  border-color: #126c67;
+  background: #f0f7f6;
+}
+.vision-process-body {
+  min-width: 0;
+}
+.vision-process-body strong {
+  display: block;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vision-process-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #7d9096;
+}
+.vision-process-trained {
+  color: #1f8a5b;
+  font-weight: 600;
+}
+.vision-process-untrained {
+  color: #a85c12;
+  font-weight: 600;
+}
+.vision-editor-grid {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.vision-tool-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vision-tree {
+  border-left: 2px solid #dce4e6;
+  padding-left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vision-tree-root {
+  font-size: 12px;
+  font-weight: 700;
+  color: #10333c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vision-tree-item {
+  font-size: 12px;
+  color: #4d666d;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.vision-tree-item.selected {
+  background: #e6f2f0;
+  color: #126c67;
+  font-weight: 600;
+}
+.vision-tree-item.disabled {
+  color: #9aadb2;
+  border: 1px dashed #dce4e6;
+  cursor: not-allowed;
+}
+.vision-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 5px;
+}
+.vision-tree-row.selected {
+  background: #e6f2f0;
+}
+.vision-tree-button {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font-family: inherit;
+  font-size: 12px;
+  color: #4d666d;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vision-tree-row.selected .vision-tree-button {
+  color: #126c67;
+  font-weight: 600;
+}
+.vision-tree-add {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+.vision-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.vision-section + .vision-section {
+  border-top: 1px solid #e1e7e9;
+  padding-top: 20px;
+}
+.vision-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.vision-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.vision-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid #e7ecef;
+  border-radius: 8px;
+  background: #fafcfc;
+}
+.vision-range-inputs {
+  display: flex;
+  gap: 8px;
+}
+.vision-range-inputs > * {
+  flex: 1;
+  min-width: 0;
+}
+.vision-image-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.vision-modes {
+  flex-wrap: wrap;
+}
+.vision-image-wrap {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vision-image {
+  position: relative;
+  width: 100%;
+  background: #102c35;
+  border-radius: 10px;
+  overflow: hidden;
+  user-select: none;
+  cursor: crosshair;
+}
+.vision-image img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+.vision-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.vision-search-window {
+  fill: rgba(18, 108, 103, 0.08);
+  stroke: #126c67;
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+  vector-effect: non-scaling-stroke;
+}
+.vision-handle {
+  fill: #ffffff;
+  stroke: #126c67;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.vision-runtime-mask {
+  fill: rgba(211, 47, 47, 0.14);
+  stroke: #d32f2f;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.vision-training-mask {
+  fill: rgba(217, 130, 43, 0.14);
+  stroke: #d9822b;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+.vision-model-window {
+  fill: rgba(0, 196, 140, 0.12);
+  stroke: #00a878;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.vision-child-window {
+  fill: rgba(122, 92, 192, 0.07);
+  stroke: #7a5cc0;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+.vision-child-arrow {
+  fill: none;
+  stroke: #7a5cc0;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.vision-child-arrow-head {
+  fill: #7a5cc0;
+  stroke: none;
+}
+.vision-color-area {
+  fill: rgba(230, 153, 69, 0.14);
+  stroke: #e69945;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+.vision-child-run {
+  fill: none;
+  stroke: #7a5cc0;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.vision-child-run-color {
+  stroke: #c94f9c;
+}
+.vision-child-run-barcode {
+  stroke: #b0532a;
+}
+.vision-edge-line {
+  stroke: #d32f2f;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.vision-edge-point {
+  fill: #d32f2f;
+  stroke: #ffffff;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.vision-child-label {
+  font-size: 16px;
+  font-weight: 600;
+  fill: #10333c;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+/* Stage 3: the four corners of the code zxing-cpp read, and its text. */
+.vision-code-corners {
+  fill: rgba(176, 83, 42, 0.10);
+  stroke: #b0532a;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.vision-code-label {
+  font-size: 16px;
+  font-weight: 600;
+  fill: #7a3517;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+.vision-origin circle,
+.vision-origin line {
+  fill: none;
+  stroke: #b07de0;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.vision-seed circle,
+.vision-seed line {
+  fill: none;
+  stroke: #2c7fb8;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.vision-part-box {
+  /* A light fill keeps the part below it visible (visual_edit.md, batch 3). */
+  fill: rgba(44, 127, 184, 0.06);
+  stroke: #2c7fb8;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.vision-part.selected .vision-part-box {
+  fill: rgba(18, 108, 103, 0.08);
+  stroke: #126c67;
+  stroke-width: 3;
+}
+.vision-part.invalidated .vision-part-box {
+  fill: rgba(120, 130, 134, 0.10);
+  stroke: #8a969b;
+}
+.vision-part.invalidated .vision-part-outline {
+  stroke: #8a969b;
+}
+.vision-part.invalidated .vision-part-angle {
+  stroke: #8a969b;
+}
+.vision-part.invalidated .vision-part-angle-head {
+  fill: #8a969b;
+}
+.vision-part-outline {
+  /* Edge points drawn as dots (zero-length segments with round caps). */
+  fill: none;
+  stroke: #2c7fb8;
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.vision-part-angle {
+  fill: none;
+  stroke: #e69945;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.vision-part-angle-head {
+  fill: #e69945;
+  stroke: none;
+}
+.vision-part-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: #2c7fb8;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #ffffffcc;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.vision-part-marker.selected {
+  background: #126c67;
+  box-shadow: 0 0 0 3px #126c6755;
+}
+.vision-part-marker.invalidated {
+  background: #8a969b;
+}
+.vision-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11px;
+  color: #7d9096;
+}
+.vision-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 10px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.vision-swatch-window {
+  border: 2px dashed #126c67;
+  background: rgba(18, 108, 103, 0.08);
+}
+.vision-swatch-runtime {
+  border: 2px solid #d32f2f;
+  background: rgba(211, 47, 47, 0.14);
+}
+.vision-swatch-model {
+  border: 2px solid #00a878;
+  background: rgba(0, 196, 140, 0.12);
+}
+.vision-swatch-train {
+  border: 2px dashed #d9822b;
+  background: rgba(217, 130, 43, 0.14);
+}
+.vision-swatch-child {
+  border: 2px dashed #7a5cc0;
+  background: rgba(122, 92, 192, 0.07);
+}
+.vision-model-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.vision-mask-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.vision-mask-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vision-mask-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 2px 8px;
+  border-radius: 5px;
+  background: #f4f7f8;
+  font-size: 11px;
+  color: #4d666d;
+}
+.vision-result-table {
+  white-space: nowrap;
+}
+.vision-result-scroll {
+  overflow-x: auto;
+}
+.vision-result-scroll .vision-result-table tbody tr {
+  cursor: pointer;
+}
+.vision-result-invalidated td {
+  color: #8a969b;
+  background: #f6f7f7;
+}
+.vision-result-reasons {
+  max-width: 260px;
+  white-space: normal;
+  font-size: 11px;
+  color: #4d666d;
+}
+.vision-invalidated-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #e7ebec;
+  color: #64747a;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.vision-result-color {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.vision-result-color .vision-color-meta {
+  min-width: 0;
+}
+/* Stage 3: one barcode tool's answer in the result table. */
+.vision-code-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 140px;
+  white-space: normal;
+}
+.vision-code-text {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #10333c;
+  overflow-wrap: anywhere;
+}
+.vision-code-meta {
+  font-size: 11px;
+  color: #4d666d;
+}
+.vision-code-missing {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a85c12;
+}
+.vision-code-error {
+  font-size: 11px;
+  color: #d32f2f;
+}
+.vision-code-warning {
+  margin-left: 4px;
+  vertical-align: middle;
+  color: #a85c12;
+}
+.vision-ok {
+  color: #1f8a5b;
+  font-weight: 700;
+}
+.vision-ng {
+  color: #d32f2f;
+  font-weight: 700;
+}
+.vision-judgment {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border: 2px solid;
+  border-radius: 10px;
+}
+.vision-judgment.ok {
+  border-color: #1f8a5b;
+  background: #eef8f2;
+}
+.vision-judgment.ng {
+  border-color: #d32f2f;
+  background: #fdf0ef;
+}
+.vision-judgment-state {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.vision-judgment.ok .vision-judgment-state {
+  color: #1f8a5b;
+}
+.vision-judgment.ng .vision-judgment-state {
+  color: #d32f2f;
+}
+.vision-judgment-body {
+  min-width: 0;
+}
+.vision-color-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vision-color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  border: 1px solid #e7ecef;
+  border-radius: 8px;
+  background: #fafcfc;
+}
+.vision-color-swatch {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #b9c4c8;
+  border-radius: 4px;
+}
+.vision-color-name {
+  width: 160px;
+}
+.vision-color-meta {
+  font-size: 11px;
+  color: #4d666d;
+}
+.vision-color-teach {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.vision-color-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+@media (max-width: 1200px) {
+  /* minmax(0, 1fr): a plain 1fr grows with the wide result table and the
+     whole page scrolled sideways (seen 2026-11-23). */
+  .vision-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vision-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vision-tool-tree {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .vision-tree {
+    flex-direction: row;
+    border-left: 0;
+    border-top: 2px solid #dce4e6;
+    padding: 6px 0 0;
+  }
+}
+@media (max-width: 900px) {
+  .vision-fields,
+  .vision-model-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vision-features,
+  .vision-mask-lists {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .vision-fields,
+  .vision-model-fields {
+    grid-template-columns: 1fr;
+  }
+}
+/* Settings -> Outputs (T-087): the OPC UA server. The status chip and the
+   counters sit above the node table the PLC programmer maps. */
+.outputs-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  gap: 12px;
+  max-width: 640px;
+}
+.outputs-narrow {
+  max-width: 420px;
+}
+.outputs-status {
+  min-height: 24px;
+}
+.outputs-endpoint {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.outputs-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.outputs-metric {
+  padding: 8px 10px;
+  border: 1px solid #e7ecef;
+  border-radius: 8px;
+  background: #fafcfc;
+}
+.outputs-metric span {
+  display: block;
+  font-size: 11px;
+  color: #7b9098;
+}
+.outputs-metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.outputs-node-table {
+  max-width: 760px;
+}
+@media (max-width: 600px) {
+  .outputs-fields {
+    grid-template-columns: 1fr;
+  }
+}

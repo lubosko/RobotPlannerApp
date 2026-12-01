@@ -1,0 +1,27 @@
+# This development graph publishes complete JointState.v1 messages every 50 ms.
+# Set RP_MODEL_DIR to an extracted .rpprobot revision to enable MuJoCo FK and collisions.
+nodes:
+  - id: joint_state_source
+    path: .venv/Scripts/python.exe
+    args: -m estun_platform.robot_state_graph joint_state_source
+    inputs:
+      tick: dora/timer/millis/50
+    outputs:
+      - joint_state
+  - id: mujoco_simulator
+    path: .venv/Scripts/python.exe
+    args: -m estun_platform.robot_state_graph mujoco_simulator
+    inputs:
+      joint_state: joint_state_source/joint_state
+    outputs:
+      - state
+  - id: foxglove_bridge
+    path: .venv/Scripts/python.exe
+    args: -m estun_platform.robot_state_graph foxglove_bridge
+    inputs:
+      state: mujoco_simulator/state
+  - id: mcap_recorder
+    path: .venv/Scripts/python.exe
+    args: -m estun_platform.robot_state_graph mcap_recorder
+    inputs:
+      state: mujoco_simulator/state

@@ -1,0 +1,22 @@
+# Native Windows execution uses the existing project interpreter.
+nodes:
+  - id: task_manager
+    path: .venv/Scripts/python.exe
+    args: -m estun_platform.dora_moveall coordinator
+    inputs:
+      reply: simulated_cell/reply
+    outputs:
+      - request
+      - report
+  - id: simulated_cell
+    path: .venv/Scripts/python.exe
+    args: -m estun_platform.dora_moveall simulation
+    inputs:
+      request: task_manager/request
+    outputs:
+      - reply
+  - id: audit
+    path: .venv/Scripts/python.exe
+    args: -m estun_platform.dora_moveall audit
+    inputs:
+      report: task_manager/report
