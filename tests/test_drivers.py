@@ -220,7 +220,12 @@ class DriverTests(unittest.TestCase):
         self.assertEqual(self.host._python(manifest, folder), str(Path(sys.executable).resolve()))
         with patch.dict(os.environ, {"ROBOT_PLANNER_DRIVER_PYTHON": "missing", "ROBOT_PLANNER_CAMERA_PYTHON": sys.executable}):
             self.assertEqual(self.host._python(manifest, folder), str(Path(sys.executable).resolve()))
-        relative = os.path.relpath(sys.executable, self.scratch)
+        try:
+            relative = os.path.relpath(sys.executable, self.scratch)
+        except ValueError:
+            # Python and the checkout are on different drives (GitHub runner:
+            # C: and D:), so no relative path exists to test.
+            return
         self.host.camera_runtime_config.write_text(json.dumps({"python": relative}))
         with patch.dict(os.environ, {"ROBOT_PLANNER_DRIVER_PYTHON": "missing"}):
             self.assertEqual(self.host._python(manifest, folder), str(Path(sys.executable).resolve()))
